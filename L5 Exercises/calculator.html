@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+  <!--this: refers directly to the exact button -->
+  <div class="screen" id="calculator-screen"></div>
+
+  <p>
+    <button onclick="insertValue(this)" id="btn-1" class="gray-btn">1</button>
+    <button onclick="insertValue(this)" id="btn-2" class="gray-btn">2</button>
+    <button onclick="insertValue(this)" id="btn-3" class="gray-btn">3</button>
+    <button onclick="insertValue(this)" id="add-btn" class="orange-btn">+</button>
+  </p>
+
+  <p>
+    <button onclick="insertValue(this)" id="btn-4" class="gray-btn">4</button>
+    <button onclick="insertValue(this)" id="btn-5" class="gray-btn">5</button>
+    <button onclick="insertValue(this)" id="btn-6" class="gray-btn">6</button>
+    <button onclick="insertValue(this)" id="sub-btn" class="orange-btn">-</button>
+  </p>
+
+  <p>
+    <button onclick="insertValue(this)" id="btn-7" class="gray-btn">7</button>
+    <button onclick="insertValue(this)" id="btn-8" class="gray-btn">8</button>
+    <button onclick="insertValue(this)" id="btn-9" class="gray-btn">9</button>
+    <button onclick="insertValue(this)" id="mul-btn" class="orange-btn">*</button>
+  </p>
+
+  <p>
+    <button onclick="insertValue(this)" id="btn-0" class="gray-btn">0</button>
+    <button onclick="insertValue(this)" id="btn-dot" class="gray-btn">.</button>
+    <button onclick="calculate(this)" id="assign-btn" class="gray-btn">=</button>
+    <button onclick="insertValue(this)" id="div-btn" class="orange-btn">/</button>
+  </p>
+
+  <p>
+    <button onclick="clearValue(this)" id="btn-clear" class="gray-btn">Clear</button>
+    <button onclick="clearEntry()">CE</button>
+  </p>
+
+
+
+  <script>
+    let expression = '';
+
+
+    function insertValue(btn){
+      const btnValue = btn.textContent;
+      expression += btnValue;
+      document.getElementById('calculator-screen').textContent = expression;
+    }
+
+    function calculate(){
+      let result = eval(expression);
+      document.getElementById('calculator-screen').textContent = result;
+      expression=result;
+
+      console.log(typeof(expression))
+    }
+
+    function clearValue(){
+      document.getElementById('calculator-screen').textContent='';
+      expression='';
+    }
+
+    function clearEntry(){
+      expression=expression.slice(0,-1);
+      document.getElementById('calculator-screen').textContent = expression;
+    }
+
+
+  </script>
+</body>
+</html>

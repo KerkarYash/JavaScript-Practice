@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <form onsubmit="calculate(event)">
+    <div>
+      <input type="text" placeholder="Number of Soups" id="first_value">
+    </div>
+    <br>
+  
+    <div>
+      <input type="text" placeholder="Number of burgers" id="second_value">
+    </div>
+
+    <br>
+
+    <div>
+      <input type="text" placeholder="Number of ice cream" id="third_value">
+    </div>
+
+    <br>
+
+    <input type="submit" value="submit">
+
+  </form>
+
+  <script>
+    function calculate(event){
+      event.preventDefault(); //stops  the page for reloading.
+      const first_value = Number(document.querySelector('#first_value').value)*10;
+      const second_value = Number(document.querySelector('#second_value').value)*8;
+      const third_value = Number(document.querySelector('#third_value').value)*5;
+
+      const result = first_value + second_value + third_value;
+      console.log(result);
+
+    }
+  </script>
+</body>
+</html>

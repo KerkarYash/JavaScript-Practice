@@ -1,0 +1,22 @@
+localStorage: it is also a built in object.
+it is used to save values more permanently.
+
+till now we were saving the values in variables.
+
+But variables are temporary.
+If we refresh / close the page, all the variables will be deleted. 
+
+how to use localStorage
+
+to save the value inside localStorage, it has a function known as setItem
+
+localStorage.setItem('message', 'hello');
+
+Note: localStorage only supports strings.
+
+here the first string is the name.
+and the second string is the value.
+
+// to get the string out from the localStorage we use getItem
+
+console.log(localStorage.getItem('message'));

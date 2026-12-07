@@ -1,0 +1,23 @@
+built in objects are those objects which are provided by javascript.
+
+Example:
+console.log()
+Math.Random()
+JSON
+localStorage
+
+JSON is a javascript object notation.
+It is similar to JS object, but with less features.
+In json all properties which are in string must use double quotes.
+It doesn't support single quotes.
+It doesn't support functions.
+
+JS object syntax can only make sense in Javscript language.
+where as json object makes sense in many of the programming languages.
+Json is more universal.
+
+JSON is use to send data between computers.
+It is used to store data.
+
+
+

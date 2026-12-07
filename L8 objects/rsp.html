@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="rsp.css">
+</head>
+<body>
+  <p class="heading">Rock Paper Scissors</p>
+
+  <div class="buttons">
+      <button onclick="play(this)" id="rock" class="btn"><img src="img/rock-emoji.png" alt=""></button>
+
+      <button onclick="play(this)" id="paper" class="btn"><img src="img/paper-emoji.png" alt=""></button>
+
+      <button onclick="play(this)" id="scissors" class="btn"><img src="img/scissors-emoji.png" alt=""></button>
+  </div>
+
+  <p class="result"></p>
+
+  <p class="result-status"></p>
+  
+  
+
+  <table class="style-table">
+    <thead>
+      <tr>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Ties</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td id="win_data_cell"></td>
+        <td id="loss_data_cell"></td>
+        <td id="tie_data_cell"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="reset-btn" onclick="resetFun()">Reset Score</button>
+
+
+
+  <script>
+    // let wins = 0;
+    // let losses = 0;
+    // let ties = 0;
+
+    //to save the score from last time, we created this object or variables outside this function, if we created inside the function, the function would start the value again from 0 which we not wanted. 
+    const scores = {
+      wins: 0,
+      losses: 0,
+      ties: 0,
+    }
+    function play(btn){
+      const randomNumber = Math.random();
+      let computerMove = '';
+      
+
+      if(randomNumber >= 0 && randomNumber <1/3){
+        computerMove = 'rock';
+      }
+      else if(randomNumber >=1/3 && randomNumber < 2/3){
+        computerMove = 'paper';
+      }
+      else if (randomNumber >= 2/3 && randomNumber < 1){
+        computerMove = 'scissors';
+      }
+
+      const playerMove = btn.id;
+
+      if(computerMove === playerMove){
+        scores.ties += 1;
+        document.querySelector('.result').textContent='Tie.';
+      }
+      else if(computerMove === 'rock' && playerMove === 'paper' || computerMove === 'paper' && playerMove === 'scissors' || computerMove === 'scissors' && playerMove === 'rock'){
+        scores.wins += 1;
+        document.querySelector('.result').textContent='You win.';
+      }
+      else{
+        document.querySelector('.result').textContent='You lose.'
+        scores.losses += 1;
+      }
+
+      console.log("Computer picked: ",computerMove);
+      console.log("You picked: ",playerMove);
+      updateScoreDisplay();
+
+    }
+
+    function resetFun(){
+      scores.wins = 0;
+      scores.losses = 0;
+      scores.ties = 0;
+      updateScoreDisplay();
+    }
+
+    function updateScoreDisplay(){
+      document.getElementById("win_data_cell").textContent=scores.wins;
+      document.getElementById("loss_data_cell").textContent=scores.losses;
+      document.getElementById("tie_data_cell").textContent=scores.ties;
+    }
+
+  </script>
+</body>
+</html>

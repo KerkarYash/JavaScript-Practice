@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heads & Tails</title>
+</head>
+<body>
+
+  <select name="" id="side-select">
+    <option value="select" disabled>select an option</option>
+    <option value="heads">Heads</option>
+    <option value="tails">Tails</option>
+  </select>
+
+  <p>
+    <button onclick="result_fun()">Submit</button>
+  </p>
+  
+
+  <script>
+
+    const randomNumber = Math.random();
+    console.log("Random Number:", randomNumber)
+    let result;
+
+    // if(randomNumber < 0.5){
+    //   result = 'heads';
+    // }
+    // else{
+    //   result = 'tails';
+    // }
+
+    (randomNumber < 0.5) ? result = 'heads' : result = 'tails';
+
+    function result_fun(){
+      const selectedElement = document.getElementById("side-select");
+      const selectedValue = selectedElement.value;
+      console.log("Coin Flipped: ",result);
+      console.log("You selected: ",selectedValue);
+
+      // if(selectedValue === result){
+      //   console.log("You win");
+      // }
+      // else{
+      //   console.log("You lose");
+      // }
+
+      // (selectedValue === result) ? console.log("You win") : console.log("You Lose")
+
+      console.log(selectedValue === result ? "You win" : "You lose");
+    }
+
+  </script>
+</body>
+</html>
+
+
+

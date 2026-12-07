@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Ground</title>
+</head>
+<body>
+  <button id="rock-123" onclick="run(this)">Rock</button>
+  <p id="text"></p>
+  <script>
+    function run(btn){
+      const btnID = btn.id;
+      console.log(btnID)
+      console.log(this);
+    }
+  </script>
+</body>
+</html>

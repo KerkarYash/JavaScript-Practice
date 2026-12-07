@@ -1,0 +1,29 @@
+string: represents text
+Example: 'hello'
+"hello"
+
+concatenation: combines multiple strings
+
+'hello' + 3  => hello3
+
+here 3 will be converted to string it means:
+'hello' + '3' This is called type coercion (automatic type conversion)
+
+
+Example from console: 
+'Itmes(' + (1+1)+'): $'+ (2095 + 799) /100
+'Itmes(2): $28.94'
+
+-> 3 ways to create string
+1. Single quote (recommended for easier to read)
+2. Double quote (use when single quote is present inside this string)
+3. Backticks ` (strings created using backticks have a meaning, we called it template strings). Strings created using backticks have a feature, called as interpolation. interpolation = insert value directly into the string. 
+Template strings also has one more feature, that is multi line string.
+Example:
+`some
+text`
+'some\ntext'
+
+-> character can be a letter (a,b,c), a number (1,2,3), a symbol (!, @, #), escape character \'
+
+\n = allows us to create newline of text
